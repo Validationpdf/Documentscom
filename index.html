@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coresafe — Certificate Verification</title>
+  <meta name="description" content="Coresafe For Engineering Services, Training & Development — Instant certificate verification portal">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <style>body { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; }</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+  <a class="nav-logo" href="#" data-page="home">
+    <img src="logo.jpg" alt="Coresafe Logo">
+    <div class="nav-logo-text">
+      <strong>CORESAFE</strong>
+      <span>For Engineering Services, Training &amp; Development</span>
+    </div>
+  </a>
+
+  <ul class="nav-links" id="nav-links">
+    <li><a data-page="home">Home</a></li>
+    <li><a data-page="about">About Us</a></li>
+    <li><a data-page="mission">Vision &amp; Mission</a></li>
+    <li><a data-page="contact">Contact</a></li>
+    <li><a data-page="home" class="nav-verify-btn">🔍 Verify Certificate</a></li>
+  </ul>
+
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+
+<!-- ===== HOME PAGE ===== -->
+<div class="page" id="page-home">
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🔐 Certificate Verification Portal</div>
+      <h1>
+        Verify Training Certificates<br>
+        <span class="highlight">Instantly &amp; Securely</span>
+      </h1>
+      <p>
+        Enter the certificate number or scan the QR code to instantly verify
+        the authenticity of any Coresafe-issued training certificate and
+        download the official PDF copy.
+      </p>
+      <div class="hero-cta">
+        <button class="btn-primary" id="hero-verify-btn">Verify Now →</button>
+        <button class="btn-outline" data-page="about">About Us</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Verify Section -->
+  <section class="verify-section" id="verify-anchor">
+    <div class="verify-wrapper">
+      <div class="verify-header fade-in">
+        <div class="tag">Online Verification</div>
+        <h2>Enter Certificate Number</h2>
+        <p>Use the certificate number or scan the QR code on the certificate</p>
+      </div>
+      <div class="verify-card fade-in">
+        <div class="search-tabs">
+          <button class="search-tab active" id="tab-code">🔢 Certificate Number</button>
+          <button class="search-tab" id="tab-scan">📷 Scan QR / Barcode</button>
+        </div>
+
+        <div id="panel-code">
+          <div class="search-group">
+            <input type="text" id="cert-search" class="search-input"
+              autocomplete="off" placeholder="e.g. ESSTA26130 or CSF-2024-001">
+            <button class="search-btn" id="search-btn">Verify</button>
+          </div>
+          <div class="verify-hints">
+            <span>Sample codes:</span>
+            <span class="hint-chip" data-code="ESSTA26130">ESSTA26130</span>
+            <span class="hint-chip" data-code="CSF-2024-001">CSF-2024-001</span>
+            <span class="hint-chip" data-code="CSF-2025-002">CSF-2025-002</span>
+          </div>
+        </div>
+
+        <div id="panel-scan" style="display:none">
+          <div class="scan-area" id="scan-btn">
+            <span class="scan-icon">📷</span>
+            <h4>Scan QR Code / Barcode</h4>
+            <p>Click to activate your camera for scanning</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <div id="result-section">
+    <div class="container">
+      <div id="result-content"></div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <section class="stats-section">
+    <div class="stats-grid container">
+      <div class="stat-box">
+        <span class="stat-icon">🎓</span>
+        <span class="stat-num teal count-up" data-target="1240" data-suffix="+">0</span>
+        <div class="stat-label">Certificates Issued</div>
+      </div>
+      <div class="stat-box">
+        <span class="stat-icon">📚</span>
+        <span class="stat-num navy count-up" data-target="85" data-suffix="+">0</span>
+        <div class="stat-label">Training Courses</div>
+      </div>
+      <div class="stat-box">
+        <span class="stat-icon">👥</span>
+        <span class="stat-num gold count-up" data-target="320" data-suffix="+">0</span>
+        <div class="stat-label">Trained Professionals</div>
+      </div>
+      <div class="stat-box">
+        <span class="stat-icon">⭐</span>
+        <span class="stat-num green count-up" data-target="12" data-suffix="">0</span>
+        <div class="stat-label">Years of Experience</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="tag">Why Coresafe</div>
+        <h2>Trusted Certificate Verification</h2>
+        <p>A secure, instant platform to verify the authenticity of training certificates</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card fade-in">
+          <div class="f-icon-wrap" style="background:rgba(78,205,196,0.1)">🔒</div>
+          <h3>Tamper-Proof Security</h3>
+          <p>Every certificate has a unique code that makes forgery impossible to detect.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="f-icon-wrap" style="background:rgba(26,51,89,0.4)">⚡</div>
+          <h3>Instant Verification</h3>
+          <p>Retrieve full certificate details from the official database in under a second.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="f-icon-wrap" style="background:rgba(201,162,39,0.12)">📄</div>
+          <h3>PDF Download</h3>
+          <p>Download the official certificate PDF with Coresafe's digital seal and signature.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="f-icon-wrap" style="background:rgba(168,85,247,0.12)">📷</div>
+          <h3>QR Code Scanning</h3>
+          <p>Scan the QR code printed on any certificate for automatic verification.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="f-icon-wrap" style="background:rgba(239,68,68,0.1)">🌐</div>
+          <h3>24/7 Availability</h3>
+          <p>The verification portal is available around the clock — no office visit required.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="f-icon-wrap" style="background:rgba(34,197,94,0.1)">✅</div>
+          <h3>Officially Recognized</h3>
+          <p>Verification results are officially recognized and can be presented to any employer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-home -->
+
+
+<!-- ===== ABOUT PAGE ===== -->
+<div class="page" id="page-about">
+  <div class="page-header">
+    <h1>About Us</h1>
+    <p>Coresafe For Engineering Services, Training &amp; Development — a leader in occupational safety and specialized technical training</p>
+  </div>
+
+  <section class="section" style="padding-top:20px">
+    <div class="container">
+      <div class="about-split fade-in">
+        <div class="about-text-col">
+          <h2>Who We Are</h2>
+          <p>Coresafe is a specialized engineering and training company with over 12 years of experience in occupational health &amp; safety, heavy equipment operations, lifting &amp; rigging, and HSE compliance across the oil &amp; gas, construction, and industrial sectors.</p>
+          <p>Our training programs are designed and delivered by industry-certified professionals and are aligned with international standards including IADC, LEEA, ISO, and DROPS. Every graduate receives a uniquely coded certificate that is verifiable through this portal.</p>
+          <p>We believe a competent workforce is the foundation of a safe and productive industry. Our mission is to bridge the gap between regulatory requirements and practical, on-the-job skills.</p>
+        </div>
+        <div class="about-visual">
+          <img src="logo.jpg" alt="Coresafe" style="height:120px;object-fit:contain;opacity:0.7;position:relative;z-index:1">
+          <span style="font-size:0.85rem;color:rgba(255,255,255,0.28);position:relative;z-index:1">Coresafe For Engineering Services,<br>Training &amp; Development</span>
+        </div>
+      </div>
+
+      <div class="section-header fade-in">
+        <div class="tag">Our Services</div>
+        <h2>Areas of Expertise</h2>
+      </div>
+      <div class="services-grid">
+        <div class="service-card fade-in"><span class="s-icon">🏗️</span><h3>Heavy Equipment Operation</h3><p>Lorry loaders, overhead cranes, forklifts, mobile cranes and all lifting equipment operator certification.</p></div>
+        <div class="service-card fade-in"><span class="s-icon">⛑️</span><h3>HSE &amp; Safety</h3><p>Comprehensive health, safety &amp; environment programs compliant with international oil &amp; gas standards.</p></div>
+        <div class="service-card fade-in"><span class="s-icon">🔗</span><h3>Rigging &amp; Slinging</h3><p>Safe rigging practices, load calculations, sling selection and lifting plan development — LEEA approved.</p></div>
+        <div class="service-card fade-in"><span class="s-icon">🧱</span><h3>Scaffolding</h3><p>Scaffolding erection, inspection and dismantling for advanced and basic scaffolding supervisor roles.</p></div>
+        <div class="service-card fade-in"><span class="s-icon">🔥</span><h3>Fire Safety</h3><p>Fire prevention, hot work permits, fire watcher duties, extinguisher operation and emergency response.</p></div>
+        <div class="service-card fade-in"><span class="s-icon">🩺</span><h3>First Aid &amp; Medical</h3><p>First aid, CPR, AED operation, emergency response — approved by recognized medical authorities.</p></div>
+      </div>
+
+      <div class="section-header fade-in" style="margin-top:70px">
+        <div class="tag">Our Team</div>
+        <h2>Coresafe Specialists</h2>
+      </div>
+      <div class="team-grid">
+        <div class="team-card fade-in"><div class="team-avatar">👨‍💼</div><h3>Dr. Ahmad Al-Farsi</h3><div class="role">CEO &amp; Founder</div></div>
+        <div class="team-card fade-in"><div class="team-avatar">👩‍🏫</div><h3>Eng. Sarah Mitchell</h3><div class="role">Training Director</div></div>
+        <div class="team-card fade-in"><div class="team-avatar">👨‍🔬</div><h3>David Harrington</h3><div class="role">Head of Engineering</div></div>
+        <div class="team-card fade-in"><div class="team-avatar">👩‍💻</div><h3>Dr. Fiona Walsh</h3><div class="role">Head of HSE Programs</div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ===== MISSION PAGE ===== -->
+<div class="page" id="page-mission">
+  <div class="page-header">
+    <h1>Vision &amp; Mission</h1>
+    <p>Our long-term goals and core values that drive everything we do at Coresafe</p>
+  </div>
+
+  <section class="section" style="padding-top:20px">
+    <div class="container">
+      <div class="mission-cards fade-in">
+        <div class="mission-card blue">
+          <h2>🎯 Our Mission</h2>
+          <p>To deliver world-class engineering training and safety education that empowers professionals across the oil &amp; gas, construction and industrial sectors. We aim to close the gap between regulatory compliance and real-world operational competence.</p>
+        </div>
+        <div class="mission-card teal">
+          <h2>🌟 Our Vision</h2>
+          <p>To become the most trusted provider of engineering services training and certification in the region — building a network of competent, safety-first professionals who drive operational excellence across every industry we serve.</p>
+        </div>
+      </div>
+
+      <div class="section-header fade-in">
+        <div class="tag">Core Values</div>
+        <h2>What We Stand For</h2>
+      </div>
+      <div class="values-grid">
+        <div class="value-card fade-in"><span class="v-icon">🎯</span><h3>Quality First</h3><p>Every course and every certificate meets the highest international standards. We never compromise quality for volume.</p></div>
+        <div class="value-card fade-in"><span class="v-icon">💡</span><h3>Continuous Innovation</h3><p>Our programs are continuously updated to reflect the latest industry standards, regulations and best practices.</p></div>
+        <div class="value-card fade-in"><span class="v-icon">🤝</span><h3>Integrity &amp; Transparency</h3><p>Every certificate is publicly verifiable. We are fully committed to transparency and combating certificate fraud.</p></div>
+        <div class="value-card fade-in"><span class="v-icon">🌱</span><h3>Professional Growth</h3><p>Our trainees' success is our success. We invest in every professional's long-term career development.</p></div>
+        <div class="value-card fade-in"><span class="v-icon">🔬</span><h3>Evidence-Based</h3><p>All training content is built on current research, real incident data, and the practical experience of certified instructors.</p></div>
+        <div class="value-card fade-in"><span class="v-icon">🌍</span><h3>Industry Impact</h3><p>By raising the competence of the workforce, we contribute to safer, more productive workplaces across the region.</p></div>
+      </div>
+
+      <div class="section-header fade-in" style="margin-top:70px">
+        <div class="tag">Roadmap</div>
+        <h2>Our Growth Journey</h2>
+      </div>
+      <div class="timeline">
+        <div class="tl-item fade-in"><div class="tl-dot">🚀</div><div class="tl-content"><h3>Phase 1: Foundation (2012–2016)</h3><p>Launched our first specialized training courses, recruited certified instructors and established our training infrastructure.</p></div></div>
+        <div class="tl-item fade-in"><div class="tl-dot">📈</div><div class="tl-content"><h3>Phase 2: Expansion (2017–2021)</h3><p>Diversified course offerings, gained IADC and LEEA accreditations, expanded into oil &amp; gas sector clients.</p></div></div>
+        <div class="tl-item fade-in"><div class="tl-dot">🏆</div><div class="tl-content"><h3>Phase 3: Digitalization (2022–2025)</h3><p>Launched the digital certificate verification portal — every certificate issued is now verifiable online in real time.</p></div></div>
+        <div class="tl-item fade-in"><div class="tl-dot">🌐</div><div class="tl-content"><h3>Phase 4: Regional Leader (2026–2030)</h3><p>Expanding to multiple countries, developing an industry consortium for training standards, targeting 10,000+ certified professionals.</p></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ===== CONTACT PAGE ===== -->
+<div class="page" id="page-contact">
+  <div class="page-header">
+    <h1>Contact Us</h1>
+    <p>Have a question about certificate verification, training enrollment, or corporate partnerships? We're here to help.</p>
+  </div>
+
+  <section class="section" style="padding-top:20px">
+    <div class="container">
+      <div class="contact-layout">
+        <div class="fade-in">
+          <div class="contact-info">
+            <h2>Get in Touch</h2>
+            <div class="c-item"><div class="c-icon-box blue">📍</div><div class="c-item-text"><label>Address</label><span>123 Industrial Zone, Al-Khobar, Saudi Arabia</span></div></div>
+            <div class="c-item"><div class="c-icon-box teal">📞</div><div class="c-item-text"><label>Phone</label><span>+966 12 345 6789</span></div></div>
+            <div class="c-item"><div class="c-icon-box blue">📱</div><div class="c-item-text"><label>Mobile / WhatsApp</label><span>+966 55 123 4567</span></div></div>
+            <div class="c-item"><div class="c-icon-box gold">✉️</div><div class="c-item-text"><label>Email</label><span>info@coresafe.com</span></div></div>
+            <div class="c-item"><div class="c-icon-box teal">🕐</div><div class="c-item-text"><label>Working Hours</label><span>Sunday – Thursday, 8:00 AM – 5:00 PM</span></div></div>
+          </div>
+          <div style="margin-top:26px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:14px;height:160px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:rgba(255,255,255,0.18)">
+            <span style="font-size:2.2rem">🗺️</span>
+            <span style="font-size:0.8rem">Company Location Map</span>
+          </div>
+        </div>
+
+        <div class="contact-form-card fade-in">
+          <h2>Send a Message</h2>
+          <form id="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-group"><label>First Name</label><input type="text" placeholder="Your first name"></div>
+              <div class="form-group"><label>Last Name</label><input type="text" placeholder="Your last name"></div>
+            </div>
+            <div class="form-group"><label>Email</label><input type="email" placeholder="example@email.com"></div>
+            <div class="form-group"><label>Phone / WhatsApp</label><input type="tel" placeholder="+966 xx xxx xxxx"></div>
+            <div class="form-group">
+              <label>Subject</label>
+              <select>
+                <option value="">Select a subject...</option>
+                <option>Certificate Verification Inquiry</option>
+                <option>Course Enrollment</option>
+                <option>Corporate Training Partnership</option>
+                <option>Accreditation Question</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Message</label><textarea rows="4" placeholder="Write your message here..."></textarea></div>
+            <button type="submit" class="submit-btn">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo-wrap">
+        <img src="logo.jpg" alt="Coresafe">
+        <strong>CORESAFE</strong>
+      </div>
+      <p>For Engineering Services, Training &amp; Development — delivering world-class safety and technical training.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Pages</h4>
+      <ul>
+        <li><a data-page="home">Home</a></li>
+        <li><a data-page="about">About Us</a></li>
+        <li><a data-page="mission">Vision &amp; Mission</a></li>
+        <li><a data-page="contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a>📞 +966 12 345 6789</a></li>
+        <li><a>✉️ info@coresafe.com</a></li>
+        <li><a>📍 Al-Khobar, Saudi Arabia</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Coresafe For Engineering Services, Training &amp; Development. All rights reserved.</p>
+  </div>
+</footer>
+
+
+<!-- ===== SCANNER MODAL ===== -->
+<div class="modal-overlay" id="scanner-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>📷 Scan Certificate QR Code</h3>
+      <button class="modal-close" id="modal-close">✕</button>
+    </div>
+    <div id="scanner-container"><div id="reader"></div></div>
+    <p class="scanner-hint">Hold the QR code or barcode on the certificate in front of the camera. Scanning is automatic.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="db.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
